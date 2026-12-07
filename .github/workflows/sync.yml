@@ -14,5 +14,5 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
-          pip install -U "huggingface_hub[cli]"
-          huggingface-cli upload K2rim/Karim-site . . --repo-type=space --exclude=".git*" --exclude=".github*"
+          pip install -U huggingface_hub
+          python3 -c "from huggingface_hub import HfApi; HfApi().upload_folder(folder_path='.', repo_id='K2rim/Karim-site', repo_type='space', ignore_patterns=['.git*', '.github*'])"
